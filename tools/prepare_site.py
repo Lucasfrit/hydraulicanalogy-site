@@ -16,7 +16,7 @@ if output == source or source in output.parents or output.exists():
     parser.error("output must be a new directory outside the source tree")
 revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
 output.mkdir(parents=True)
-for name in ("index.html", "app", "lab", "about", "assets", "robots.txt", "sitemap.xml", "LICENSE", "source", "changelog", "teaching", "SOFTWARE-NOTICE.md", "CONTENT-LICENSE.md", "THIRD-PARTY-NOTICES.md", "CONTRIBUTING.md"):
+for name in ("index.html", "app", "lab", "about", "analogy", "assets", "robots.txt", "sitemap.xml", "LICENSE", "source", "changelog", "teaching", "SOFTWARE-NOTICE.md", "CONTENT-LICENSE.md", "THIRD-PARTY-NOTICES.md", "CONTRIBUTING.md"):
     origin = source / name
     target = output / name
     if origin.is_dir():
@@ -38,7 +38,7 @@ shutil.copy2(Path(__file__).resolve().parent.parent / "entry.html", output / "in
     "upstream_revision": revision,
     "site": "https://hydraulicanalogy.com/",
 }, indent=2) + "\n")
-for name in ("index.html", "app/index.html", "lab/index.html", "about/index.html"):
+for name in ("index.html", "app/index.html", "lab/index.html", "about/index.html", "analogy/index.html"):
     content = (output / name).read_text()
     if "https://inertance.org" in content:
         raise ValueError(f"Primary-domain link remained in {name}")
